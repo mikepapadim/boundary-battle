@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Battle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Boundary Battle</h1>
+  <p>Paint coloured dots. Six ways to learn, in Java on the GPU, colour in the rest. Who gets the idea?</p>
+</header>
+<main id="main">
+  <div class="code" id="panel" hidden>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="fighters" aria-selected="true">Five classics</button><button role="tab" data-tab="network" aria-selected="false">The network</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</main>
+<p id="hint" role="status">Loading</p>
+<nav>
+  <div class="tools" id="brushes"></div>
+  <div class="tools" id="boards"></div>
+  <div class="tools"><button id="clear">Clear</button><button id="forget">Network, forget everything</button><button id="show" aria-pressed="false">Show the code</button></div>
+</nav>
+<div id="server" class="server" aria-live="polite"><b id="server-name">Quarkus</b><span id="server-facts">connecting</span><span id="speed"></span></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "catalogs": {},
+  "aliases": {
+    "battle": {
+      "script-ref": "BoundaryBattle.java",
+      "description": "Paint dots and watch six ways to learn colour in the rest, in Java on the GPU. Quarkus, jitNN, TornadoVM"
+    }
+  },
+  "templates": {}
+}
