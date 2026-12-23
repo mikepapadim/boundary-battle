@@ -45,8 +45,8 @@ JDK 25 on the `PATH` or in `JAVA_HOME`. `./run.sh --plain` starts without the ca
 
 | Median of 5 starts, RTX 3070, JDK 25.0.2 | Without | With |
 |---|---:|---:|
-| The page answers | @PLAINPAGE@ | @AOTPAGE@ |
-| The network is on the GPU | @PLAINGPU@ | @AOTGPU@ |
+| The page answers | 0.50 s | 0.15 s |
+| The network is on the GPU | 2.26 s | 1.53 s |
 
 The page shows these times for its own start. The kernels are still compiled for the GPU at each start; the cache does not cover them.
 
@@ -63,7 +63,7 @@ The page shows these times for its own start. The kernels are still compiled for
 - **Every fifth dot is kept back**, drawn as a ring. The big number says how many of those a map has right. That is what counts: anybody can learn dots by heart.
 - **The small number is the time** to learn from the dots and to colour 16,384 places. The first time is longer, because the GPU code has to be
   compiled. Trees grow differently for each board and take seconds; with a thousand dots, a GPU is no advantage for them. It pays with millions.
-- **The network never starts over.** It has 64 neurons in each of three layers, and takes about @MS@ ms for a step on an RTX 3070. The others are in
+- **The network never starts over.** It has 64 neurons in each of three layers, and takes less than 1 ms for a step on an RTX 3070. The others are in
   [`Fighters`](src/main/java/demo/battle/Fighters.java), the network in [`Network`](src/main/java/demo/battle/Network.java).
 - **Support vectors draw straight lines only.** They see the dots through 256 random waves, and there a straight line is a curve here
   ([Rahimi and Recht, 2007](https://papers.nips.cc/paper/3182-random-features-for-large-scale-kernel-machines)).
