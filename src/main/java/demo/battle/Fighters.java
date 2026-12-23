@@ -2,7 +2,6 @@ package demo.battle;
 
 import java.util.List;
 import java.util.SplittableRandom;
-import java.util.stream.IntStream;
 
 import ai.beestream.jitnn.Tensor;
 import ai.beestream.jitnn.ml.GradientBoosting;
@@ -76,11 +75,11 @@ final class Fighters {
     private static float[] bend(float[] places) {
         var bent = new float[places.length / 2 * WAVES];
         float scale = (float) Math.sqrt(2.0 / WAVES);
-        IntStream.range(0, places.length / 2).parallel().forEach(i -> {
+        for (int i = 0; i < places.length / 2; i++) { // not in parallel: a class that is being loaded cannot wait for other threads that use it
             for (int w = 0; w < WAVES; w++) {
                 bent[i * WAVES + w] = scale * (float) Math.cos(BENDS[3 * w] * places[2 * i] + BENDS[3 * w + 1] * places[2 * i + 1] + BENDS[3 * w + 2]);
             }
-        });
+        }
         return bent;
     }
 
